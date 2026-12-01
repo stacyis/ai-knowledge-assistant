@@ -1,4 +1,4 @@
-from app.Models import Document, DocumentResponse
+from app.models import Document, DocumentResponse
 from uuid import uuid4
 from app.repositories import DocumentRepository
 

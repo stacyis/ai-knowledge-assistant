@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from app.services import document_service
 from app.repositories import DocumentRepository
-from app.Models import Document, DocumentResponse
+from app.models import Document, DocumentResponse
 
 history = DocumentRepository()
 router = APIRouter(prefix = "/documents", tags = ["Documents"])
