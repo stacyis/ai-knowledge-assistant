@@ -4,35 +4,28 @@ import pytest
 from app.models import DocumentChunk
 
 
-def test_create_documentchunk():
-    id1 = uuid4()
-    test = DocumentChunk(document_id=id1, text="блаблабла", chunk_index=6, page_number=8)
+def test_create_documentchunk(sample_chunk: DocumentChunk):
+    assert type(sample_chunk.id) is UUID
+    assert type(sample_chunk.document_id) is UUID
+    assert sample_chunk.text == ",kf,kf,kf,kf"
+    assert sample_chunk.page_number == 2
+    assert sample_chunk.chunk_index == 7
+    assert type(sample_chunk.embedding) is list
+    assert sample_chunk.embedding == []
 
-    assert type(test.id) is UUID
-    assert test.document_id == id1
-    assert test.text == "блаблабла"
-    assert test.page_number == 8
-    assert test.chunk_index == 6
-    assert type(test.embedding) is list
-    assert test.embedding == []
+def test_correct_set_embedding(sample_chunk: DocumentChunk):
+    sample_chunk.set_embedding([0.1, 0.4, 4, 0.6])
 
-def test_correct_set_embedding():
-    id1 = uuid4()
-    test = DocumentChunk(document_id=id1, text="блаблабла", chunk_index=6, page_number=8)
+    assert sample_chunk.embedding == [0.1, 0.4, 4, 0.6]
 
-    test.set_embedding([0.1, 0.4, 4, 0.6])
-
-    assert test.embedding == [0.1, 0.4, 4, 0.6]
-
-def test_set_embedding():
-    id1 = uuid4()
-    test = DocumentChunk(document_id=id1, text="блаблабла", chunk_index=6, page_number=8)
+def test_set_embedding(sample_chunk: DocumentChunk):
     with pytest.raises(ValueError):
-        test.set_embedding([0.1, 4, 0.6])
+        sample_chunk.set_embedding([0.1, 4, 0.6])
 
-def test_two_object():
-    id1 = uuid4()
-    id2 = uuid4()
-    test1 = DocumentChunk(document_id=id1, text="блаблабла", chunk_index=6, page_number=8)
-    test2 = DocumentChunk(document_id=id2, text="ffffffffffа", chunk_index=2, page_number=1)
-    assert test1.embedding is not test2.embedding
+def test_two_object(factory_chunk) -> None:
+
+    first = factory_chunk(text="блаблабла", chunk_index=6, page_number=8, embedding = [0.1, 1, 0.4, 2])
+    second = factory_chunk(text="ffffffffffа", chunk_index=2, page_number=1, embedding=[])
+    
+    assert first.embedding is not second.embedding  
+    assert first.id != second.id
