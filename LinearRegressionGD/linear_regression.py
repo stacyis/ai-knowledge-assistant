@@ -79,9 +79,8 @@ class LinearRegressionGD:
             raise RuntimeError("Модель не обучена")
         if x.ndim != 2:
             raise ValueError(f"Ожидается двумерный массив, получена форма {x.shape}")
-        rows, cols = self.weights.shape
-        n_samples, n_features = x.shape
-        if rows != n_features:
-            raise ValueError("Весов и признаков не одинаково")
+        _, n_features = x.shape
+        if self.weights.shape != (n_features,):
+            raise ValueError("Нужен один вес на каждый признак")
 
         return x @ self.weights + self.bias
