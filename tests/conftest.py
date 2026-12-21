@@ -1,11 +1,12 @@
 import pytest
 from collections.abc import Iterator
-from typing import TextIO
+from fastapi.testclient import TestClient
 from uuid import uuid4
 from app.models import Document, DocumentChunk, DocumentResponse
 from app.repositories import DocumentRepository
 from collections.abc import Callable
-
+from app.main import app
+from app.dependencies import get_document_repository
 
 @pytest.fixture(scope="function")
 def document_repository() -> DocumentRepository:
@@ -40,3 +41,20 @@ def factory_chunk() -> Callable[[str, int, int, list[float]], DocumentChunk]:
     
     return create_result
 
+@pytest.fixture
+def client(document_repository: DocumentRepository) -> Iterator[TestClient]:
+
+    def override_repository() -> DocumentRepository:
+        return document_repository
+
+    app.dependency_overrides[get_document_repository] = override_repository
+
+    try:
+        with TestClient(app) as test_client:
+            yield test_client
+
+    finally:
+        app.dependency_overrides.pop(
+            get_document_repository,
+            None
+        )

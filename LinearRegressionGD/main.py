@@ -22,7 +22,7 @@ def main() -> None:
     ], dtype=float)
 
     y_test = np.array([12.5, 12.7, 16.2, 14.6], dtype=float)
-    huinya = LinearRegressionGD(0.1, 2000)
+    huinya = LinearRegressionGD(0.05, 2000)
     huinya.fit(X_train, y_train)
     y_pred = huinya.predict(X_test)
 
