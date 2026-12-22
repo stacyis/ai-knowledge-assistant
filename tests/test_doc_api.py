@@ -15,7 +15,7 @@ def test_create_and_get_document(client: TestClient, document_repository: Docume
     assert (str(document_repository.get_all()[0].id) == response.json()["id"])
 
 def test_empty_documents(client: TestClient) -> None:
-    resp = client.get("/documents")
+    resp = client.get("/documents")   
 
     assert resp.status_code == 200
     assert resp.json() == []
