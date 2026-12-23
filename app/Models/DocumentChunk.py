@@ -82,26 +82,3 @@ class DocumentChunk:
             raise ValueError("Крч не будь кривым")
 
         return self.text[:max_len]
-
-
-document_id = uuid4()
-
-chunk = DocumentChunk(
-    document_id=document_id,
-    text="Инструкция по эксплуатации контроллера.",
-    chunk_index=0,
-    page_number=12
-)
-
-print(chunk.is_indexed())
-# False
-
-chunk.set_embedding([0.1, 0.3, 0.7, 0.2])
-
-print(chunk.is_indexed())
-# True
-
-print(chunk.get_preview(10))
-# Инструкция
-
-

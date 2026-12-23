@@ -2,15 +2,16 @@ from app.models import DocumentChunk
 import numpy as np
 from .similarity import cosine_similarity
 from uuid import uuid4
+from dataclasses import dataclass
 
+@dataclass
 class SearchResult:
-    def __init__(self, chunk: DocumentChunk, score: float) -> None:
-        self.chunk = chunk
-        self.score = score
+    chunk: DocumentChunk
+    score: float
 
 class SemanticRetriever:
     def _validate_value_embed(self, value: float):
-        if type(value) is not float:
+        if type(value) not in (int, float):
             raise TypeError("Value must be a float")
         if not np.isfinite(value):
             raise ValueError("Value must be finite")
@@ -28,9 +29,9 @@ class SemanticRetriever:
                min_score: float = 0.5) -> list[SearchResult]:
         if type(top_k) is not int:
             raise TypeError("top_k должно быть целым числом.")
-        if top_k < 0:
+        if top_k <= 0:
             raise ValueError("top_k должно быть больше 0.")
-        if (min_score < -1) or (min_score > 1):
+        if (min_score < -1) or (min_score > 1) or not np.isfinite(min_score):
             raise ValueError("min_score должно быть меньше 1 и больше -1.") 
         self._validate_embedding(query_embedding)
 
@@ -40,9 +41,7 @@ class SemanticRetriever:
             if not chunk.embedding:
                 continue
 
-            query_array = np.asarray(query_embedding, dtype=float)
-            chunk_array = np.asarray(chunk.embedding, dtype=float)
-            score = cosine_similarity(query_array, chunk_array)
+            score = cosine_similarity(query_embedding, chunk.embedding)
             if score >= min_score:
                 matches.append(SearchResult(chunk, score))
         
@@ -61,8 +60,7 @@ chunks = [
 
 query_embedding = [0.8, 0.6, 0.0, 0.0]
 retriever = SemanticRetriever()
-results = retriever.search(query_embedding, chunks, 
-                                   top_k=2, min_score=0.6)
+results = retriever.search(query_embedding, chunks, top_k=5, min_score=0.1)
 
 for res in results:
     print(f"{res.chunk.text}: {res.score:.4f}")

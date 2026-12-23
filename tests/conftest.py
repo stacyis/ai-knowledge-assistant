@@ -58,3 +58,15 @@ def client(document_repository: DocumentRepository) -> Iterator[TestClient]:
             get_document_repository,
             None
         )
+
+@pytest.fixture(scope="function")
+def array_chunks() -> list[DocumentChunk]:
+    chunks = [
+        DocumentChunk(document_id=uuid4(), text="Восстановление связи с контроллером после сбоя", chunk_index=1, embedding=[0.9, 0.4, 0, 0]),
+        DocumentChunk(document_id=uuid4(), text="Диагностика сетевого подключения управляющего блока", chunk_index=1, embedding=[0.6, 0.8, 0, 0]),
+        DocumentChunk(document_id=uuid4(), text="Контроль заряда аккумуляторной батареи", chunk_index=1, embedding=[0.1, 0.1, 0.9, 0.3]),
+        DocumentChunk(document_id=uuid4(), text="Настройка механической нагрузки двигателя", chunk_index=1, embedding=[0.2, 0.1, 0.8, 0.5]),
+        DocumentChunk(document_id=uuid4(), text="Общие сведения об оборудовании", chunk_index=1, embedding=[0.5, 0.5, 0.5, 0.5]),
+        DocumentChunk(document_id=uuid4(), text="Неиндексированная запись", chunk_index=1, embedding=[])]
+
+    return chunks
