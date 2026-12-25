@@ -50,17 +50,17 @@ class SemanticRetriever:
         return matches[:top_k]
 
 chunks = [
-    DocumentChunk(document_id=uuid4(), text="Восстановление связи с контроллером после сбоя", chunk_index=1, embedding=[0.9, 0.4, 0, 0]),
-    DocumentChunk(document_id=uuid4(), text="Диагностика сетевого подключения управляющего блока", chunk_index=1, embedding=[0.6, 0.8, 0, 0]),
-    DocumentChunk(document_id=uuid4(), text="Контроль заряда аккумуляторной батареи", chunk_index=1, embedding=[0.1, 0.1, 0.9, 0.3]),
-    DocumentChunk(document_id=uuid4(), text="Настройка механической нагрузки двигателя", chunk_index=1, embedding=[0.2, 0.1, 0.8, 0.5]),
+    DocumentChunk(document_id=uuid4(), text="A", chunk_index=1, embedding=[0.8, 0.6, 0, 0]),
+    DocumentChunk(document_id=uuid4(), text="B", chunk_index=1, embedding=[0, 1, 0, 0]),
+    DocumentChunk(document_id=uuid4(), text="C", chunk_index=1, embedding=[1, 0, 0, 0]),
+    DocumentChunk(document_id=uuid4(), text="D", chunk_index=1, embedding=[0.2, 0.1, 0.8, 0.5]),
     DocumentChunk(document_id=uuid4(), text="Общие сведения об оборудовании", chunk_index=1, embedding=[0.5, 0.5, 0.5, 0.5]),
     DocumentChunk(document_id=uuid4(), text="Неиндексированная запись", chunk_index=1, embedding=[])
 ]
 
-query_embedding = [0.8, 0.6, 0.0, 0.0]
+query_embedding = [1, 0.0, 0.0, 0.0]
 retriever = SemanticRetriever()
-results = retriever.search(query_embedding, chunks, top_k=5, min_score=0.1)
+results = retriever.search(query_embedding, chunks, top_k=6, min_score=0.0)
 
 for res in results:
-    print(f"{res.chunk.text}: {res.score:.4f}")
+    print(f"{res.chunk.text}: {res.score:.4f}") 
